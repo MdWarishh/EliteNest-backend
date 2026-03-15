@@ -10,6 +10,13 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   await connectDB();
 
+  app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "EliteNest API is running 🚀",
+  });
+});
+
   app.listen(PORT, () => {
     console.log(`
   ╔══════════════════════════════════════╗
